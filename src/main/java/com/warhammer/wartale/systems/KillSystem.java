@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.warhammer.wartale.components.BaseMasteryComponent;
 import com.warhammer.wartale.components.EntityLevelComponent;
 import com.warhammer.wartale.globalEvents.GiveMasteryExperienceEvent;
@@ -48,8 +48,8 @@ public class KillSystem extends DeathSystems.OnDeathSystem {
     if (player == null) return;
 
     // Check if target is entity
-    NPCEntity targetEntity =
-        store.getComponent(ref, Objects.requireNonNull(NPCEntity.getComponentType()));
+    NPCComponent targetEntity =
+        store.getComponent(ref, Objects.requireNonNull(NPCComponent.getComponentType()));
     if (targetEntity == null) return;
 
     // Check if target has entity level component

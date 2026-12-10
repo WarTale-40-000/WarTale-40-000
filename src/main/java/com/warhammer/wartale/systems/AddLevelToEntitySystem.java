@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.warhammer.wartale.components.EntityLevelComponent;
 import com.warhammer.wartale.masteryCore.EntityLevelMappingTable;
 import java.util.Objects;
@@ -23,7 +23,7 @@ public class AddLevelToEntitySystem extends RefSystem<EntityStore> {
       @Nonnull AddReason addReason,
       @Nonnull Store<EntityStore> store,
       @Nonnull CommandBuffer<EntityStore> commandBuffer) {
-    NPCEntity entity = store.getComponent(ref, NPCEntity.getComponentType());
+    NPCComponent entity = store.getComponent(ref, NPCComponent.getComponentType());
     if (entity == null) return;
 
     var entityLevelType = EntityLevelComponent.getComponentType();
@@ -45,6 +45,6 @@ public class AddLevelToEntitySystem extends RefSystem<EntityStore> {
   @Nonnull
   @Override
   public Query<EntityStore> getQuery() {
-    return Archetype.of(Objects.requireNonNull(NPCEntity.getComponentType()));
+    return Archetype.of(Objects.requireNonNull(NPCComponent.getComponentType()));
   }
 }
